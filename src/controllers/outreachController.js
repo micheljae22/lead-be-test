@@ -39,6 +39,7 @@ export async function runOutreachStream(req, res) {
 
   const body = req.body || {};
   const query = String(body.query || "").trim();
+  const sendEmails = body.sendEmails === undefined ? true : !!body.sendEmails;
 
   if (!query) {
     writeStatus(res, "Invalid query");
@@ -95,7 +96,13 @@ export async function runOutreachStream(req, res) {
       const overrideTo = String(config.emailOverrideTo || "").trim();
       const effectiveTo = overrideTo || lead.email;
 
-      if (config.emailMode !== "smtp") {
+      if (!sendEmails) {
+        emailStatus = "skipped";
+        writeStatus(
+          res,
+          `Email sending disabled for this run (draft-only mode). Would have sent to ${lead.email}.`,
+        );
+      } else if (config.emailMode !== "smtp") {
         emailStatus = "skipped";
         writeStatus(
           res,
