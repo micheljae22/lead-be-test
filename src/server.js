@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { config } from "./config.js";
 import { initDb } from "./db.js";
 import outreachRoutes from "./routes/outreachRoutes.js";
@@ -9,6 +11,20 @@ const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Serve the dashboard frontend over HTTP (required for ES module scripts).
+// Repo layout assumes:
+//   lead-app/
+//     lead-be-test/
+//     lead-app-fe/
+const feDir = path.resolve(__dirname, "..", "..", "lead-app-fe");
+app.get("/", (req, res) => {
+  res.sendFile(path.join(feDir, "index.html"));
+});
+app.use(express.static(feDir, { index: false }));
 
 app.get("/health", (req, res) => {
   res.json({ ok: true });
