@@ -34,12 +34,24 @@ function toFrontendResult({ lead, emailStatus, generatedEmail, url }) {
   };
 }
 
+function parseBooleanFlag(v, defaultValue = true) {
+  if (v === undefined || v === null) return defaultValue;
+  if (typeof v === "boolean") return v;
+  if (typeof v === "number") return v !== 0;
+  if (typeof v === "string") {
+    const s = v.trim().toLowerCase();
+    if (s === "true" || s === "1" || s === "yes" || s === "y" || s === "on") return true;
+    if (s === "false" || s === "0" || s === "no" || s === "n" || s === "off") return false;
+  }
+  return Boolean(v);
+}
+
 export async function runOutreachStream(req, res) {
   initNdjsonStream(res);
 
   const body = req.body || {};
   const query = String(body.query || "").trim();
-  const sendEmails = body.sendEmails === undefined ? true : !!body.sendEmails;
+  const sendEmails = parseBooleanFlag(body.sendEmails, true);
 
   if (!query) {
     writeStatus(res, "Invalid query");
