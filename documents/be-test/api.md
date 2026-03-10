@@ -2,6 +2,12 @@
 
 Base URL: `http://localhost:3000`
 
+## Pages (served by backend)
+These are static HTML entrypoints served by the backend:
+- `GET /` → Dashboard
+- `GET /templates` (or `/templates/`) → Templates page
+- `GET /history` (or `/history/`) → History page
+
 ## Health
 ### GET `/health`
 Returns:

@@ -3,6 +3,22 @@
 ## Overview
 This backend is a small, modular Node.js (ES modules) project built with Express. It exposes an NDJSON streaming endpoint for running outreach campaigns and a simple history API.
 
+## Frontend serving (static)
+This backend also serves the frontend UI (ES module scripts require HTTP) from a sibling folder `lead-app-fe/`.
+
+Recommended layout:
+
+```
+lead-app/
+  lead-be-test/
+  lead-app-fe/
+```
+
+Static entry pages served by `src/server.js`:
+- `/` → `lead-app-fe/index.html`
+- `/history` and `/history/` → `lead-app-fe/history/index.html`
+- `/templates` and `/templates/` → `lead-app-fe/templates/index.html`
+
 ## High-level Components
 - **Express server** (`src/server.js`)
   - Sets up middleware (CORS, JSON parsing)
