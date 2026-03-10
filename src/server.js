@@ -24,6 +24,16 @@ const feDir = path.resolve(__dirname, "..", "..", "lead-app-fe");
 app.get("/", (req, res) => {
   res.sendFile(path.join(feDir, "index.html"));
 });
+
+// Multi-page frontend routes (served as static HTML entrypoints)
+app.get(["/history", "/history/"], (req, res) => {
+  res.sendFile(path.join(feDir, "history", "index.html"));
+});
+
+app.get(["/templates", "/templates/"], (req, res) => {
+  res.sendFile(path.join(feDir, "templates", "index.html"));
+});
+
 app.use(express.static(feDir, { index: false }));
 
 app.get("/health", (req, res) => {
